@@ -23,7 +23,7 @@ export const fillRepo = (text: string) =>
 		.replaceAll("{repoUrl}", repository.url)
 		.replaceAll("{repoHost}", repository.host);
 
-const version = "0.0.4";
+const version = "0.0.5";
 
 export const site = {
 	name: "LLM-Translator",
@@ -39,7 +39,7 @@ export const site = {
 		google: `${repository.url}/releases/download/v${version}/translator-windows-setup-${version}.exe`,
 	},
 	version,
-	releaseDate: "July 05, 2026",
+	releaseDate: "November 04, 2026",
 	social: [
 		{ url: "#", icon: "RiInstagramFill", label: "Instagram" },
 		{ url: "#", icon: "RiTelegram2Fill", label: "Telegram" },
