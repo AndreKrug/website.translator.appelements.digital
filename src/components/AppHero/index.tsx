@@ -17,7 +17,7 @@ const up = (delay = 0) => ({
 const AppHero = ({
 	title,
 	description,
-	storeLinks,
+	downloads,
 	logo,
 	version,
 	releaseDate,
@@ -79,7 +79,7 @@ const AppHero = ({
 				</motion.p>
 
 				<motion.div {...up(0.2)}>
-					<StoreButtons storeLinks={storeLinks} className="md:justify-start" />
+					<StoreButtons downloads={downloads} className="md:justify-start" />
 				</motion.div>
 
 				<motion.div {...up(0.25)}>

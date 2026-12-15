@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import NotFoundContent from "@/components/NotFoundContent";
 
 export const metadata: Metadata = {
-	title: "Page Not Found",
-	description: "This page doesn't exist or has been moved.",
+	title: "Seite nicht gefunden",
+	description: "Diese Seite existiert nicht oder wurde verschoben.",
 };
 
 export default function NotFound() {

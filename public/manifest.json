@@ -1,20 +1,25 @@
 {
-	"name": "Your App Name",
-	"short_name": "YourApp",
-	"description": "Here you can write a brief description of your application. Tell users about its main features and benefits in 1-2 sentences.",
+	"name": "LLM-Translator",
+	"short_name": "LLM-Translator",
+	"description": "Open-Source KI-Übersetzer für Mac und Windows: lokal mit Ollama oder integriertem LLM offline übersetzen, oder OpenAI und OpenRouter nutzen.",
 	"start_url": "/",
 	"display": "standalone",
-	"background_color": "#ffffff",
-	"theme_color": "#6d28d9",
+	"background_color": "#f9fafb",
+	"theme_color": "#0284c7",
 	"orientation": "portrait-primary",
 	"scope": "/",
-	"lang": "en",
+	"lang": "de",
 	"categories": ["productivity", "utilities"],
 	"icons": [
 		{
 			"src": "/favicon.svg",
 			"sizes": "any",
 			"type": "image/svg+xml"
+		},
+		{
+			"src": "/AppIcon.png",
+			"sizes": "512x512",
+			"type": "image/png"
 		}
 	]
 }

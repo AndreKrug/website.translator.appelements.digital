@@ -1,41 +1,40 @@
 # Nutzungsbedingungen
 
-**Zuletzt aktualisiert: 1. Februar 2025**
+**Zuletzt aktualisiert: Dezember 2026**
 
-## Annahme der Bedingungen
+## Geltungsbereich
 
-Durch das Herunterladen oder die Nutzung dieser App stimmst du diesen Nutzungsbedingungen zu. Wenn du nicht einverstanden bist, deinstalliere die App bitte.
+Diese Bedingungen gelten für die Nutzung des LLM-Translators, einer Desktop-App für macOS und Windows, und dieser Website. Anbieter ist André Krug, die vollständigen Angaben stehen im [Impressum](https://appelements.digital/de/impressum/).
 
-## Nutzung der App
+## Lizenz
 
-Du verpflichtest dich, die App nur für rechtmäßige Zwecke und in Übereinstimmung mit diesen Bedingungen zu nutzen. Du darfst nicht:
+Der LLM-Translator ist Open Source und steht unter der [Apache-2.0-Lizenz](https://www.apache.org/licenses/LICENSE-2.0). Du darfst die App kostenlos nutzen, auch kommerziell, sowie den Quellcode verändern und weitergeben. Maßgeblich sind die Bedingungen der Lizenz.
 
-- Die App nutzen, um Gesetze oder Vorschriften zu verletzen
-- Versuchen, unbefugten Zugriff auf Teile des Dienstes zu erlangen
-- Den Betrieb der App oder die Erfahrung anderer Nutzer stören
+## Kosten
 
-## Geistiges Eigentum
+Die App ist kostenlos. Es gibt keine Abonnements und keine In-App-Käufe. Eine individuelle Anpassung, etwa mit eigenem Branding oder Anbindung an deine KI-Infrastruktur, wird gesondert vereinbart.
 
-Alle Inhalte, Marken und Codes in dieser App gehören uns oder unseren Lizenzgebern. Du darfst sie ohne schriftliche Genehmigung nicht kopieren, verändern oder verbreiten.
+## KI-Anbieter und deine Texte
 
-## Abonnements und Zahlungen
+Der LLM-Translator übersetzt mit einem Sprachmodell, das du selbst auswählst:
 
-- Abonnements werden über den App Store oder Google Play abgerechnet
-- Preise können sich mit vorheriger Ankündigung ändern
-- Rückerstattungen unterliegen der Rückerstattungsrichtlinie der jeweiligen Plattform
+- **Lokales Modell**, zum Beispiel über Ollama oder das integrierte LLM: Deine Texte bleiben auf deinem Rechner.
+- **Cloud-Anbieter** wie OpenAI, OpenRouter oder ein anderer OpenAI-kompatibler Endpunkt: Deine Texte werden an diesen Anbieter übertragen. Dafür gelten dessen Nutzungs- und Datenschutzbedingungen. API-Schlüssel und mögliche Kosten des Anbieters liegen bei dir.
 
-## Haftungsausschluss
+Ich betreibe keinen eigenen Server für Übersetzungen und erhalte deine Texte nicht.
 
-Die App wird „wie besehen“ ohne jegliche Gewährleistung bereitgestellt. Wir garantieren nicht, dass die App fehlerfrei oder unterbrechungsfrei funktioniert.
+## Übersetzungsqualität
 
-## Haftungsbeschränkung
+Übersetzungen durch Sprachmodelle können fehlerhaft, unvollständig oder missverständlich sein. Prüfe Übersetzungen, bevor du sie für rechtlich, medizinisch oder geschäftlich wichtige Zwecke verwendest.
 
-Soweit gesetzlich zulässig, haften wir nicht für indirekte, zufällige oder Folgeschäden, die aus der Nutzung der App entstehen.
+## Haftung
+
+Die App wird unentgeltlich bereitgestellt. Ich hafte nur für Vorsatz und grobe Fahrlässigkeit sowie nach dem Produkthaftungsgesetz und bei Verletzung von Leben, Körper oder Gesundheit. Im Übrigen gilt der Haftungsausschluss der Apache-2.0-Lizenz.
 
 ## Änderungen dieser Bedingungen
 
-Wir können diese Bedingungen gelegentlich aktualisieren. Die fortgesetzte Nutzung der App nach Änderungen gilt als Zustimmung.
+Ich kann diese Bedingungen anpassen, zum Beispiel bei neuen Funktionen. Es gilt die jeweils auf dieser Seite veröffentlichte Fassung.
 
 ## Kontakt
 
-Fragen? Schreib uns eine E-Mail an **support@example.com**.
+Fragen zu diesen Bedingungen schickst du an [hi@appelements.digital](mailto:hi@appelements.digital) oder über die [Kontaktseite](https://appelements.digital/de/contact/).

@@ -1,99 +1,34 @@
-<div align="center">
+# LLM-Translator – Produktseite
 
-<img src="public/favicon.svg" alt="App Landing" width="96" height="96">
+Quellcode der Produktseite [translator.appelements.digital](https://translator.appelements.digital) für den LLM-Translator, einen Open-Source KI-Übersetzer für macOS und Windows.
 
-# app-landing
+Gebaut mit Next.js (statischer Export), React, Tailwind CSS und next-intl (Deutsch und Englisch).
 
-[![Stars](https://img.shields.io/github/stars/bohd4nx/app-landing?style=flat&color=7c3aed&label=Stars)](https://github.com/bohd4nx/app-landing/stargazers)
-[![Forks](https://img.shields.io/github/forks/bohd4nx/app-landing?style=flat&color=7c3aed&label=Forks)](https://github.com/bohd4nx/app-landing/forks)
-[![License](https://img.shields.io/github/license/bohd4nx/app-landing?style=flat&color=7c3aed)](LICENSE)
-
-100% vibe-coded mobile app landing page template — built with Next.js, React, and Tailwind CSS. Drop in your app's content, deploy, done.
-
-**[Live Demo](https://landing.bohd4n.dev)** · **[Report Bug](https://github.com/bohd4nx/app-landing/issues)**
-
-</div>
-
----
-
-## Features
-
-- Hero section with App Store & Google Play buttons, rating, version, and OS info
-- Screenshot gallery with always-visible violet scrollbar
-- Pricing tiers (Free / Pro / Teams) with highlighted card
-- Feature cards, customer reviews with star ratings, and FAQ accordion
-- 4-column desktop footer with Legal, Product, and Follow Us sections
-- Light / Dark / System theme toggle with localStorage persistence
-- Privacy Policy and Terms of Service pages rendered from Markdown
-- Dot grid background via CSS `body::before` pseudo-element
-- Static export (`output: 'export'`) — deploy anywhere, no server needed
-- App Store metadata auto-fetch at build time (optional)
-
----
-
-## Quick Start
-
-**Requires:** Node.js 20+, pnpm
+## Entwicklung
 
 ```bash
-git clone https://github.com/bohd4nx/app-landing.git
-cd app-landing
 pnpm install
-pnpm dev
+pnpm dev      # http://localhost:3000
+pnpm build    # statischer Export nach out/
+pnpm lint     # Biome
 ```
 
-Open `http://localhost:3000` — live reload included.
+## Deployment
 
-```bash
-pnpm build   # static export → out/
-pnpm lint    # biome check --write
-```
+Den Inhalt von `out/` zu Hostinger hochladen. `public/.htaccess` wird mitkopiert und setzt die 404-Seite, die Weiterleitungen (`www`, `/privacy-policy/`) und die Security-Header.
 
----
+## Wichtige Dateien
 
-## Configuration
+| Datei | Inhalt |
+| --- | --- |
+| `src/config.ts` | Name, URL, Meta-Description, Keywords, Version, Download-Links, Social-Links, Screenshots |
+| `src/messages/de.json`, `en.json` | Alle Texte der Seite |
+| `src/app/terms-of-service/terms.*.md` | Nutzungsbedingungen |
+| `src/components/Footer/links.ts` | Footer-Links (Datenschutz, Impressum und Kontakt auf appelements.digital) |
+| `src/app/sitemap.ts`, `robots.ts` | Sitemap und robots.txt |
 
-Everything is in one file: **`src/config.ts`**
+Datenschutz, Impressum und Kontakt liegen auf [appelements.digital](https://appelements.digital).
 
-```ts
-export const site = {
-  name: "Your App Name",
-  description: "...",
-  logo: "/favicon.svg",
-  storeLinks: { apple: "#", google: "#" },
-  rating: { score: 4.8, count: "1.2K" },
-  version: "1.0.0",
-  minimumOS: "13.0",
-  releaseDate: "Jan 10, 2026",
-  social: [...],
-}
-```
+## Herkunft
 
-| Key                         | Description                                                   |
-| --------------------------- | ------------------------------------------------------------- |
-| `site.name`                 | App name shown in header, footer, and tab title               |
-| `site.logo`                 | Path to app icon (used everywhere, SVG recommended)           |
-| `site.storeLinks`           | Apple and Google Play deep links                              |
-| `site.social`               | Social icons in footer — supports any `react-icons` icon      |
-| `storeConfig.fetchRealData` | Set to `true` to pull live data from App Store at build time  |
-| `storeConfig.appStoreAppId` | Numeric App Store ID (from the app URL)                       |
-| `features`                  | Feature cards array — title, description, icon                |
-| `screenshots`               | Array of image paths in `/public/assets/screenshots/`         |
-| `pricingTiers`              | Pricing cards — add `highlighted: true` for the featured tier |
-| `reviews`                   | Customer testimonials with author and star rating             |
-| `faqs`                      | FAQ items — question and answer                               |
-
----
-
-## Legal Pages
-
-Edit the Markdown files directly — they auto-render on the page:
-
-- **Privacy Policy:** `src/app/privacy-policy/privacy.md`
-- **Terms of Service:** `src/app/terms-of-service/terms.md`
-
----
-
-## License
-
-MIT — see [LICENSE](LICENSE)
+Basiert auf dem Template [app-landing](https://github.com/bohd4nx/app-landing) von Bohdan, lizenziert unter MIT (siehe `LICENSE`).

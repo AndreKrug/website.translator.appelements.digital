@@ -1,41 +1,40 @@
 # Terms of Service
 
-**Last updated: February 1, 2025**
+**Last updated: December 2026**
 
-## Acceptance of Terms
+## Scope
 
-By downloading or using this app, you agree to these Terms of Service. If you disagree, please uninstall the app.
+These terms apply to the use of LLM-Translator, a desktop app for macOS and Windows, and to this website. The provider is André Krug; full details are in the [legal notice](https://appelements.digital/imprint/).
 
-## Use of the App
+## License
 
-You agree to use the app only for lawful purposes and in accordance with these Terms. You must not:
+LLM-Translator is open source and licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). You may use the app free of charge, including for commercial purposes, and modify and redistribute the source code. The terms of the license apply.
 
-- Use the app to violate any laws or regulations
-- Attempt to gain unauthorized access to any part of the service
-- Interfere with the app's operation or other users' experience
+## Pricing
 
-## Intellectual Property
+The app is free. There are no subscriptions and no in-app purchases. Custom adaptations, such as your own branding or integration with your AI infrastructure, are agreed separately.
 
-All content, trademarks, and code in this app are owned by us or our licensors. You may not copy, modify, or distribute them without written permission.
+## AI providers and your texts
 
-## Subscriptions and Payments
+LLM-Translator translates with a language model of your choice:
 
-- Subscriptions are billed through the App Store or Google Play
-- Prices may change with notice
-- Refunds are subject to the platform's refund policy
+- **Local model**, for example via Ollama or the built-in LLM: your texts stay on your computer.
+- **Cloud provider** such as OpenAI, OpenRouter or another OpenAI-compatible endpoint: your texts are sent to that provider, and its terms of use and privacy policy apply. API keys and any costs charged by the provider are your responsibility.
 
-## Disclaimer of Warranties
+I do not run a translation server and do not receive your texts.
 
-The app is provided "as is" without warranties of any kind. We do not guarantee the app will be error-free or uninterrupted.
+## Translation quality
 
-## Limitation of Liability
+Translations by language models can be wrong, incomplete or misleading. Check translations before using them for legal, medical or business-critical purposes.
 
-To the fullest extent permitted by law, we are not liable for any indirect, incidental, or consequential damages arising from your use of the app.
+## Liability
 
-## Changes to These Terms
+The app is provided free of charge. I am liable only for intent and gross negligence, under the German Product Liability Act, and for injury to life, body or health. Otherwise, the disclaimer of the Apache License 2.0 applies.
 
-We may update these Terms occasionally. Continued use of the app after changes constitutes acceptance.
+## Changes to these terms
+
+I may update these terms, for example when new features are added. The version published on this page applies.
 
 ## Contact
 
-Questions? Email us at **support@example.com**.
+Send questions about these terms to [hi@appelements.digital](mailto:hi@appelements.digital) or use the [contact page](https://appelements.digital/contact/).

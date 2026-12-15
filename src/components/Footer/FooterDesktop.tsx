@@ -7,6 +7,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import SocialLinks from "@/components/SocialLinks";
 import ThemeToggle from "@/components/ThemeToggle";
 import { site } from "@/config";
+import { useLocaleSwitcher } from "@/i18n/LocaleProvider";
 import type { FooterProps } from "@/types";
 import { fade, LEGAL_LINKS, NAV_LINKS } from "./links";
 
@@ -16,10 +17,11 @@ const colHeader = (title: string) => (
 	</p>
 );
 
-const navLink = (label: string, href: string) => (
+const navLink = (label: string, href: string, external = false) => (
 	<a
 		key={label}
 		href={href}
+		{...(external && { target: "_blank", rel: "noopener noreferrer" })}
 		className="group flex items-center gap-2 text-sm text-body transition-colors hover:text-heading"
 	>
 		<span className="h-px w-0 bg-picton-500 transition-all duration-300 group-hover:w-3" />
@@ -29,6 +31,7 @@ const navLink = (label: string, href: string) => (
 
 const FooterDesktop = ({ name, logo }: FooterProps) => {
 	const t = useTranslations();
+	const { locale } = useLocaleSwitcher();
 
 	return (
 		<div className="hidden md:grid md:grid-cols-[2fr_1fr_1fr_1fr] md:gap-8 lg:gap-12">
@@ -48,7 +51,7 @@ const FooterDesktop = ({ name, logo }: FooterProps) => {
 				</p>
 				<div className="flex flex-wrap gap-2">
 					<a
-						href={site.storeLinks.apple}
+						href={site.downloads.macos}
 						target="_blank"
 						rel="noopener noreferrer"
 						className="flex items-center gap-2.5 rounded-xl bg-gray-900 px-4 py-2.5 transition-all duration-200 hover:opacity-80 dark:bg-white"
@@ -64,7 +67,7 @@ const FooterDesktop = ({ name, logo }: FooterProps) => {
 						</span>
 					</a>
 					<a
-						href={site.storeLinks.google}
+						href={site.downloads.windows}
 						target="_blank"
 						rel="noopener noreferrer"
 						className="flex items-center gap-2.5 rounded-xl border border-gray-200 bg-white px-4 py-2.5 transition-all duration-200 hover:bg-gray-50 dark:border-white/12 dark:bg-white/6 dark:hover:bg-white/10"
@@ -95,8 +98,8 @@ const FooterDesktop = ({ name, logo }: FooterProps) => {
 			<motion.div {...fade(0.15)} className="flex flex-col gap-4">
 				{colHeader(t("footer.legal"))}
 				<nav className="flex flex-col gap-3">
-					{LEGAL_LINKS.map(({ key, href }) =>
-						navLink(t(`footer.${key}`), href),
+					{LEGAL_LINKS.map(({ key, href, external }) =>
+						navLink(t(`footer.${key}`), href[locale], external),
 					)}
 				</nav>
 			</motion.div>

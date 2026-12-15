@@ -16,6 +16,8 @@
 		"followUs": "Folge uns",
 		"privacyPolicy": "Datenschutz",
 		"termsOfService": "Nutzungsbedingungen",
+		"imprint": "Impressum",
+		"contact": "Kontakt",
 		"allRightsReserved": "Alle Rechte vorbehalten.",
 		"language": "Sprache"
 	},
@@ -141,7 +143,7 @@
 					"Neue Funktionen nach Bedarf"
 				],
 				"cta": "Anpassung anfragen",
-				"ctaHref": "mailto:computeragentur@gmail.com?subject=Anfrage%3A%20Anpassung%20LLM-Translator"
+				"ctaHref": "mailto:hi@appelements.digital?subject=Anfrage%3A%20Anpassung%20LLM-Translator"
 			}
 		]
 	},
@@ -180,7 +182,6 @@
 		"sectionLabel": "Rechtliches",
 		"onThisPage": "Auf dieser Seite",
 		"lastUpdated": "Zuletzt aktualisiert",
-		"privacyPolicyTitle": "Datenschutzerklärung",
 		"termsOfServiceTitle": "Nutzungsbedingungen"
 	},
 	"notFound": {

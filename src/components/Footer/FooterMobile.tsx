@@ -6,11 +6,13 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import SocialLinks from "@/components/SocialLinks";
 import ThemeToggle from "@/components/ThemeToggle";
 import { site } from "@/config";
+import { useLocaleSwitcher } from "@/i18n/LocaleProvider";
 import type { FooterProps } from "@/types";
 import { fade, LEGAL_LINKS, NAV_LINKS } from "./links";
 
 const FooterMobile = ({ name, logo }: FooterProps) => {
 	const t = useTranslations();
+	const { locale } = useLocaleSwitcher();
 
 	return (
 		<motion.div {...fade(0)} className="flex flex-col gap-6 md:hidden">
@@ -57,10 +59,14 @@ const FooterMobile = ({ name, logo }: FooterProps) => {
 					</div>
 				</nav>
 				<div className="flex flex-col gap-3">
-					{LEGAL_LINKS.map(({ key, href }) => (
+					{LEGAL_LINKS.map(({ key, href, external }) => (
 						<a
 							key={key}
-							href={href}
+							href={href[locale]}
+							{...(external && {
+								target: "_blank",
+								rel: "noopener noreferrer",
+							})}
 							className="text-sm text-body transition-colors hover:text-heading"
 						>
 							{t(`footer.${key}`)}

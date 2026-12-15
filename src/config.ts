@@ -1,12 +1,5 @@
 import type { Screenshot, SocialLink } from "@/types";
 
-export const storeConfig = {
-	/** Set to true to pull live metadata from the App Store at build time */
-	fetchRealData: false,
-	/** Numeric App Store app ID (without the "id" prefix) */
-	appStoreAppId: 686449807,
-} as const;
-
 /**
  * Source code repository. Changing `url` (e.g. to Codeberg) updates the
  * download links and the pricing cards; Forgejo/Codeberg use the same
@@ -28,22 +21,37 @@ const version = "0.0.5";
 export const site = {
 	name: "LLM-Translator",
 	url: "https://translator.appelements.digital",
-	description: "Deine Texte. Deine Kontrolle. Professionell übersetzt.",
+	description:
+		"Open-Source KI-Übersetzer für Mac und Windows: lokal mit Ollama oder integriertem LLM offline übersetzen, oder OpenAI und OpenRouter nutzen. Kostenlos.",
 	logo: "/AppIcon.png",
-	keywords: ["mobile app", "landing page", "nextjs", "react", "typescript"],
+	keywords: [
+		"KI-Übersetzer",
+		"LLM-Übersetzer",
+		"Ollama",
+		"lokales LLM",
+		"Offline-Übersetzer",
+		"Open Source",
+		"macOS",
+		"Windows",
+	],
 	repository,
-	storeLinks: {
-		// macOS DMG download URL
-		apple: `${repository.url}/releases/download/v${version}/translator-macos.dmg`,
-		// Windows EXE download URL
-		google: `${repository.url}/releases/download/v${version}/translator-windows-setup-${version}.exe`,
+	downloads: {
+		macos: `${repository.url}/releases/download/v${version}/translator-macos.dmg`,
+		windows: `${repository.url}/releases/download/v${version}/translator-windows-setup-${version}.exe`,
 	},
 	version,
 	releaseDate: "November 04, 2026",
 	social: [
-		{ url: "#", icon: "RiInstagramFill", label: "Instagram" },
-		{ url: "#", icon: "RiTelegram2Fill", label: "Telegram" },
-		{ url: "#", icon: "RiTwitterXFill", label: "X (Twitter)" },
+		{
+			url: "https://www.linkedin.com/in/andrekrug/",
+			icon: "RiLinkedinFill",
+			label: "LinkedIn",
+		},
+		{
+			url: "https://github.com/AndreKrug",
+			icon: "RiGithubFill",
+			label: "GitHub",
+		},
 	] as SocialLink[],
 } as const;
 

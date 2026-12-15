@@ -30,7 +30,7 @@ const MarkdownLayout = ({
 					{title[locale]}
 				</h1>
 				<p className="text-sm text-gray-500 dark:text-white/35">
-					{t("lastUpdated")}: {lastUpdated}
+					{t("lastUpdated")}: {lastUpdated[locale]}
 				</p>
 			</motion.div>
 

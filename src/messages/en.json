@@ -16,6 +16,8 @@
 		"followUs": "Follow us",
 		"privacyPolicy": "Privacy Policy",
 		"termsOfService": "Terms of Service",
+		"imprint": "Legal Notice",
+		"contact": "Contact",
 		"allRightsReserved": "All rights reserved.",
 		"language": "Language"
 	},
@@ -141,7 +143,7 @@
 					"New features as needed"
 				],
 				"cta": "Request customization",
-				"ctaHref": "mailto:computeragentur@gmail.com?subject=Request%3A%20LLM-Translator%20customization"
+				"ctaHref": "mailto:hi@appelements.digital?subject=Request%3A%20LLM-Translator%20customization"
 			}
 		]
 	},
@@ -180,7 +182,6 @@
 		"sectionLabel": "Legal",
 		"onThisPage": "On This Page",
 		"lastUpdated": "Last updated",
-		"privacyPolicyTitle": "Privacy Policy",
 		"termsOfServiceTitle": "Terms of Service"
 	},
 	"notFound": {

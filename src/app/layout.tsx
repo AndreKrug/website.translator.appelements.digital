@@ -21,16 +21,14 @@ export const metadata: Metadata = {
 	},
 	description: site.description,
 	keywords: [...site.keywords],
-	alternates: {
-		canonical: "/",
-	},
 	openGraph: {
 		type: "website",
 		url: site.url,
 		siteName: site.name,
 		title: site.name,
 		description: site.description,
-		images: [{ url: "/og.png", width: 1200, height: 630 }],
+		locale: "de_DE",
+		images: [{ url: "/og.png", width: 1200, height: 630, alt: site.name }],
 	},
 	twitter: {
 		card: "summary_large_image",

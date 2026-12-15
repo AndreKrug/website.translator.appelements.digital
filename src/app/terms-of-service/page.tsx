@@ -7,8 +7,10 @@ import { parseMarkdown } from "@/components/Markdown/parseMarkdown";
 import type { Locale } from "@/i18n/locales";
 
 export const metadata: Metadata = {
-	title: "Terms of Service",
-	description: "Read our terms and conditions for using this application.",
+	title: "Nutzungsbedingungen",
+	description:
+		"Nutzungsbedingungen des LLM-Translators: Apache-2.0-Lizenz, kostenlose Nutzung, Umgang mit KI-Anbietern und Haftung.",
+	alternates: { canonical: "/terms-of-service/" },
 };
 
 async function loadContent(locale: Locale) {
@@ -34,7 +36,7 @@ export default async function TermsPage() {
 						de: "Nutzungsbedingungen",
 						en: "Terms of Service",
 					}}
-					lastUpdated="February 1, 2025"
+					lastUpdated={{ de: "Dezember 2026", en: "December 2026" }}
 				/>
 			</div>
 		</main>

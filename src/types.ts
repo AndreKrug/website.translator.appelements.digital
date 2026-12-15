@@ -1,10 +1,15 @@
 import type { Locale } from "@/i18n/locales";
 
+export interface Downloads {
+	macos: string;
+	windows: string;
+}
+
 export interface AppHeroProps {
 	title: string;
 	description?: string;
 	logo: string;
-	storeLinks: { apple: string; google: string };
+	downloads: Downloads;
 	version?: string;
 	releaseDate?: string;
 }
@@ -29,7 +34,7 @@ export interface SocialLink {
 export interface MarkdownLayoutProps {
 	content: Record<Locale, { html: string; raw: string }>;
 	title: Record<Locale, string>;
-	lastUpdated: string;
+	lastUpdated: Record<Locale, string>;
 }
 
 export interface PricingTier {
@@ -44,20 +49,10 @@ export interface PricingTier {
 	badge?: string;
 }
 
-export interface StoreData {
-	name: string;
-	description: string;
-	logo: string;
-	version?: string;
-	releaseDate?: string;
-	screenshots: string[];
-	storeLinks: { apple: string; google: string };
-}
-
 export type ThemeMode = "light" | "dark" | "system";
 
 export interface StoreButtonsProps {
-	storeLinks: { apple: string; google: string };
+	downloads: Downloads;
 	className?: string;
 }
 
