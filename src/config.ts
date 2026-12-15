@@ -21,26 +21,19 @@ const version = "0.0.5";
 export const site = {
 	name: "LLM-Translator",
 	url: "https://translator.appelements.digital",
-	description:
-		"Open-Source KI-Übersetzer für Mac und Windows: lokal mit Ollama oder integriertem LLM offline übersetzen, oder OpenAI und OpenRouter nutzen. Kostenlos.",
+	/** 512 px, used for the manifest and structured data */
 	logo: "/AppIcon.png",
-	keywords: [
-		"KI-Übersetzer",
-		"LLM-Übersetzer",
-		"Ollama",
-		"lokales LLM",
-		"Offline-Übersetzer",
-		"Open Source",
-		"macOS",
-		"Windows",
-	],
+	/** 160 px, shown at up to 80 px in hero and footer */
+	icon: "/AppIcon-160.webp",
+	author: { name: "André Krug", url: "https://appelements.digital" },
 	repository,
 	downloads: {
 		macos: `${repository.url}/releases/download/v${version}/translator-macos.dmg`,
 		windows: `${repository.url}/releases/download/v${version}/translator-windows-setup-${version}.exe`,
 	},
 	version,
-	releaseDate: "November 04, 2026",
+	/** ISO date, formatted per locale in the hero */
+	releaseDate: "2026-11-04",
 	social: [
 		{
 			url: "https://www.linkedin.com/in/andrekrug/",
@@ -56,7 +49,22 @@ export const site = {
 } as const;
 
 export const screenshots: Screenshot[] = [
-	{ src: "/assets/screenshots/standard-translator.png", caption: "standard" },
-	{ src: "/assets/screenshots/chat-translator.png", caption: "chat" },
-	{ src: "/assets/screenshots/local-llm.png", caption: "local" },
+	{
+		src: "/assets/screenshots/standard-translator.webp",
+		width: 1600,
+		height: 1000,
+		caption: "standard",
+	},
+	{
+		src: "/assets/screenshots/chat-translator.webp",
+		width: 1600,
+		height: 1010,
+		caption: "chat",
+	},
+	{
+		src: "/assets/screenshots/local-llm.webp",
+		width: 1600,
+		height: 998,
+		caption: "local",
+	},
 ];

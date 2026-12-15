@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { useLocaleSwitcher } from "@/i18n/LocaleProvider";
 import type { MarkdownLayoutProps } from "@/types";
 import TableOfContents from "./TableOfContents";
 
@@ -11,9 +10,8 @@ const MarkdownLayout = ({
 	title,
 	lastUpdated,
 }: MarkdownLayoutProps) => {
-	const { locale } = useLocaleSwitcher();
 	const t = useTranslations("legal");
-	const { html, raw } = content[locale];
+	const { html, raw } = content;
 
 	return (
 		<div>
@@ -27,10 +25,10 @@ const MarkdownLayout = ({
 					{t("sectionLabel")}
 				</span>
 				<h1 className="mb-3 text-4xl font-black tracking-tight text-gray-900 dark:text-white md:text-5xl">
-					{title[locale]}
+					{title}
 				</h1>
 				<p className="text-sm text-gray-500 dark:text-white/35">
-					{t("lastUpdated")}: {lastUpdated[locale]}
+					{t("lastUpdated")}: {lastUpdated}
 				</p>
 			</motion.div>
 

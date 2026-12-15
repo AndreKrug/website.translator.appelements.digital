@@ -1,10 +1,11 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import type { AppInfoProps } from "@/types";
 
 const AppInfo = ({ version, releaseDate, className = "" }: AppInfoProps) => {
 	const t = useTranslations("hero");
+	const format = useFormatter();
 	if (!version && !releaseDate) return null;
 	return (
 		<div className={`flex flex-wrap justify-center gap-2 ${className}`}>
@@ -21,7 +22,9 @@ const AppInfo = ({ version, releaseDate, className = "" }: AppInfoProps) => {
 					<span className="font-medium text-gray-500 dark:text-white/40">
 						{t("updated")}
 					</span>
-					<span className="font-semibold text-heading">{releaseDate}</span>
+					<time dateTime={releaseDate} className="font-semibold text-heading">
+						{format.dateTime(new Date(releaseDate), { dateStyle: "long" })}
+					</time>
 				</span>
 			)}
 		</div>

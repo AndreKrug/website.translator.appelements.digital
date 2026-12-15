@@ -2,14 +2,21 @@
 
 import { useTranslations } from "next-intl";
 import { FiChevronRight, FiHome } from "react-icons/fi";
+import { useLocaleSwitcher } from "@/i18n/LocaleProvider";
+import { localePath } from "@/i18n/locales";
 import type { BreadcrumbsProps } from "@/types";
 
 const Breadcrumbs = ({ items }: BreadcrumbsProps) => {
 	const t = useTranslations();
+	const { locale } = useLocaleSwitcher();
 
 	return (
 		<nav className="mb-8 flex items-center gap-2 text-sm text-body">
-			<a href="/" className="-ml-2 p-2 transition-colors hover:text-heading">
+			<a
+				href={localePath(locale, "/")}
+				aria-label={t("common.home")}
+				className="-ml-2 p-2 transition-colors hover:text-heading"
+			>
 				<FiHome className="h-4 w-4" />
 			</a>
 			{items.map(({ label, labelKey, href }) => {

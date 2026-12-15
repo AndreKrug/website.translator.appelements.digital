@@ -22,7 +22,7 @@ export const LEGAL_LINKS: {
 	},
 	{
 		key: "termsOfService",
-		href: { de: "/terms-of-service/", en: "/terms-of-service/" },
+		href: { de: "/terms-of-service/", en: "/en/terms-of-service/" },
 	},
 	{
 		key: "imprint",

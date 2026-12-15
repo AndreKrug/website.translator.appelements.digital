@@ -1,9 +1,27 @@
 {
+	"seo": {
+		"homeTitle": "AI Translator for Mac & Windows, local with Ollama or built-in LLM – LLM-Translator",
+		"homeDescription": "Open-source AI translator for Mac and Windows: translate offline with Ollama or the built-in LLM, or use OpenAI and OpenRouter. Free to use.",
+		"termsTitle": "Terms of Service",
+		"termsDescription": "Terms of service for LLM-Translator: Apache 2.0 license, free use, how AI providers handle your texts, and liability.",
+		"lastUpdated": "December 2026",
+		"keywords": [
+			"AI translator",
+			"LLM translator",
+			"Ollama",
+			"local LLM",
+			"offline translator",
+			"open source",
+			"macOS",
+			"Windows"
+		]
+	},
 	"meta": {
 		"description": "Your texts. Your control. Professionally translated."
 	},
 	"common": {
-		"backToTop": "Back to top"
+		"backToTop": "Back to top",
+		"home": "Home"
 	},
 	"nav": {
 		"features": "Features",
@@ -19,6 +37,7 @@
 		"imprint": "Legal Notice",
 		"contact": "Contact",
 		"allRightsReserved": "All rights reserved.",
+		"developedBy": "Developed by",
 		"language": "Language"
 	},
 	"storeButtons": {
@@ -27,8 +46,9 @@
 		"windows": "Windows (.exe)"
 	},
 	"hero": {
+		"logoAlt": "LLM-Translator app icon",
 		"headline": "<hl>Translated</hl> by AI. Controlled by you.",
-		"description": "Your texts. Your control. Professionally translated.",
+		"description": "The open-source AI translator for Mac and Windows. Translate locally with Ollama or the built-in LLM, without your texts ever leaving your computer.",
 		"version": "Version",
 		"updated": "Updated",
 		"scrollAria": "Scroll to next section"
@@ -143,7 +163,7 @@
 					"New features as needed"
 				],
 				"cta": "Request customization",
-				"ctaHref": "mailto:hi@appelements.digital?subject=Request%3A%20LLM-Translator%20customization"
+				"ctaHref": "https://appelements.digital/contact/"
 			}
 		]
 	},

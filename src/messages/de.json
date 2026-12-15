@@ -1,9 +1,27 @@
 {
+	"seo": {
+		"homeTitle": "KI-Übersetzer für Mac & Windows, lokal mit Ollama oder integriertem LLM – LLM-Translator",
+		"homeDescription": "Open-Source KI-Übersetzer für Mac und Windows: lokal mit Ollama oder integriertem LLM offline übersetzen, oder OpenAI und OpenRouter nutzen. Kostenlos.",
+		"termsTitle": "Nutzungsbedingungen",
+		"termsDescription": "Nutzungsbedingungen des LLM-Translators: Apache-2.0-Lizenz, kostenlose Nutzung, Umgang mit KI-Anbietern und Haftung.",
+		"lastUpdated": "Dezember 2026",
+		"keywords": [
+			"KI-Übersetzer",
+			"LLM-Übersetzer",
+			"Ollama",
+			"lokales LLM",
+			"Offline-Übersetzer",
+			"Open Source",
+			"macOS",
+			"Windows"
+		]
+	},
 	"meta": {
 		"description": "Deine Texte. Deine Kontrolle. Professionell übersetzt."
 	},
 	"common": {
-		"backToTop": "Nach oben"
+		"backToTop": "Nach oben",
+		"home": "Startseite"
 	},
 	"nav": {
 		"features": "Funktionen",
@@ -19,6 +37,7 @@
 		"imprint": "Impressum",
 		"contact": "Kontakt",
 		"allRightsReserved": "Alle Rechte vorbehalten.",
+		"developedBy": "Entwickelt von",
 		"language": "Sprache"
 	},
 	"storeButtons": {
@@ -27,8 +46,9 @@
 		"windows": "Windows (.exe)"
 	},
 	"hero": {
+		"logoAlt": "App-Icon des LLM-Translators",
 		"headline": "<hl>Übersetzt</hl> mit KI. Kontrolliert von dir.",
-		"description": "Deine Texte. Deine Kontrolle. Professionell übersetzt.",
+		"description": "Der Open-Source KI-Übersetzer für Mac und Windows. Übersetze lokal mit Ollama oder dem integrierten LLM, ohne dass deine Texte den Rechner verlassen.",
 		"version": "Version",
 		"updated": "Aktualisiert",
 		"scrollAria": "Zum nächsten Abschnitt scrollen"
@@ -143,7 +163,7 @@
 					"Neue Funktionen nach Bedarf"
 				],
 				"cta": "Anpassung anfragen",
-				"ctaHref": "mailto:hi@appelements.digital?subject=Anfrage%3A%20Anpassung%20LLM-Translator"
+				"ctaHref": "https://appelements.digital/de/contact/"
 			}
 		]
 	},

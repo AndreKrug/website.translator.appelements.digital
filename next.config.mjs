@@ -4,6 +4,8 @@ const config = {
 	images: { unoptimized: true },
 	trailingSlash: true,
 	reactStrictMode: true,
+	// Each language has its own root layout, so the 404 page needs its own document
+	experimental: { globalNotFound: true },
 	compiler: {
 		removeConsole: { exclude: ["error"] },
 	},

@@ -33,7 +33,7 @@ const Gallery = ({ images, onOpen }: GalleryProps) => {
 			</div>
 
 			<div className="grid gap-8 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-8">
-				{images.map(({ src, caption }, index) => {
+				{images.map(({ src, width, height, caption }, index) => {
 					const title = caption
 						? t(`captions.${caption}.title`)
 						: `${t("imageAlt")} ${index + 1}`;
@@ -55,7 +55,10 @@ const Gallery = ({ images, onOpen }: GalleryProps) => {
 								<img
 									src={src}
 									alt={title}
-									loading={index < 2 ? "eager" : "lazy"}
+									width={width}
+									height={height}
+									loading="lazy"
+									decoding="async"
 									className="aspect-16/10 w-full rounded-2xl border border-gray-200 object-cover object-top shadow-xl transition-all duration-300 will-change-transform group-hover:-translate-y-1.5 group-hover:shadow-2xl group-focus-visible:ring-2 group-focus-visible:ring-picton-500 dark:border-white/10"
 								/>
 							</button>

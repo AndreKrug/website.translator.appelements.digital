@@ -8,6 +8,7 @@ import SocialLinks from "@/components/SocialLinks";
 import ThemeToggle from "@/components/ThemeToggle";
 import { site } from "@/config";
 import { useLocaleSwitcher } from "@/i18n/LocaleProvider";
+import { localePath } from "@/i18n/locales";
 import type { FooterProps } from "@/types";
 import { fade, LEGAL_LINKS, NAV_LINKS } from "./links";
 
@@ -36,10 +37,12 @@ const FooterDesktop = ({ name, logo }: FooterProps) => {
 	return (
 		<div className="hidden md:grid md:grid-cols-[2fr_1fr_1fr_1fr] md:gap-8 lg:gap-12">
 			<motion.div {...fade(0)} className="flex flex-col gap-5">
-				<a href="/" className="flex items-center gap-3">
+				<a href={localePath(locale, "/")} className="flex items-center gap-3">
 					<img
 						src={logo}
-						alt={`${name} logo`}
+						alt={t("hero.logoAlt")}
+						width={40}
+						height={40}
 						className="h-10 w-10 rounded-xl border border-gray-200/60 object-cover dark:border-white/10"
 					/>
 					<span className="text-base font-bold tracking-tight text-gray-900 dark:text-white">
@@ -85,13 +88,25 @@ const FooterDesktop = ({ name, logo }: FooterProps) => {
 				</div>
 				<p className="mt-auto text-xs text-gray-400 dark:text-white/25">
 					© {new Date().getFullYear()} {name}. {t("footer.allRightsReserved")}
+					<br />
+					{t("footer.developedBy")}{" "}
+					<a
+						href={site.author.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="underline-offset-2 transition-colors hover:text-heading hover:underline"
+					>
+						{site.author.name}
+					</a>
 				</p>
 			</motion.div>
 
 			<motion.div {...fade(0.1)} className="flex flex-col gap-4">
 				{colHeader(t("footer.product"))}
 				<nav className="flex flex-col gap-3">
-					{NAV_LINKS.map(({ key, href }) => navLink(t(`nav.${key}`), href))}
+					{NAV_LINKS.map(({ key, href }) =>
+						navLink(t(`nav.${key}`), localePath(locale, "/") + href),
+					)}
 				</nav>
 			</motion.div>
 

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/config";
+import { locales } from "@/i18n/locales";
+import { languageAlternates, localeUrl } from "@/seo";
 
 export const dynamic = "force-static";
 
@@ -9,8 +10,15 @@ const routes: { path: string; priority: number }[] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	return routes.map(({ path, priority }) => ({
-		url: `${site.url}${path}`,
-		priority,
-	}));
+	// Static export: the build date is the date the content was last published
+	const lastModified = new Date();
+	return routes.flatMap(({ path, priority }) =>
+		locales.map((locale) => ({
+			url: localeUrl(locale, path),
+			lastModified,
+			priority,
+			// Every URL lists all languages including itself, plus x-default
+			alternates: { languages: languageAlternates(path) },
+		})),
+	);
 }

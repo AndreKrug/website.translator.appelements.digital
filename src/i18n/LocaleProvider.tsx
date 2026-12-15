@@ -1,29 +1,13 @@
 "use client";
 
-import { NextIntlClientProvider } from "next-intl";
-import {
-	createContext,
-	useCallback,
-	useContext,
-	useEffect,
-	useMemo,
-	useState,
-} from "react";
-import de from "@/messages/de.json";
-import en from "@/messages/en.json";
-import {
-	defaultLocale,
-	isLocale,
-	type Locale,
-	matchBrowserLocale,
-} from "./locales";
-
-const messages = { de, en } satisfies Record<Locale, typeof de>;
-
-const STORAGE_KEY = "locale";
+import { type AbstractIntlMessages, NextIntlClientProvider } from "next-intl";
+import { createContext, useCallback, useContext, useMemo } from "react";
+import { type Locale, localePath, stripLocale } from "./locales";
+import type { messages as allMessages } from "./messages";
 
 interface LocaleSwitcherContextValue {
 	locale: Locale;
+	/** Navigates to the same page in another locale */
 	setLocale: (locale: Locale) => void;
 }
 
@@ -39,28 +23,29 @@ export const useLocaleSwitcher = () => {
 	return ctx;
 };
 
-const LocaleProvider = ({ children }: { children: React.ReactNode }) => {
-	const [locale, setLocaleState] = useState<Locale>(defaultLocale);
+interface LocaleProviderProps {
+	locale: Locale;
+	messages: (typeof allMessages)[Locale];
+	children: React.ReactNode;
+}
 
-	// Runs only on the client: static export has no server request to read
-	// the browser's language from, so the default locale is detected here
-	// after the (defaultLocale) markup has already hydrated.
-	useEffect(() => {
-		const stored = localStorage.getItem(STORAGE_KEY);
-		const next = isLocale(stored)
-			? stored
-			: matchBrowserLocale(navigator.languages ?? [navigator.language]);
-		setLocaleState(next);
-	}, []);
-
-	useEffect(() => {
-		document.documentElement.lang = locale;
-	}, [locale]);
-
-	const setLocale = useCallback((next: Locale) => {
-		localStorage.setItem(STORAGE_KEY, next);
-		setLocaleState(next);
-	}, []);
+/**
+ * The locale comes from the route ("/" is German, "/en/" English), so every
+ * language has its own crawlable URL. Switching languages is a navigation.
+ */
+const LocaleProvider = ({
+	locale,
+	messages,
+	children,
+}: LocaleProviderProps) => {
+	const setLocale = useCallback(
+		(next: Locale) => {
+			if (next === locale) return;
+			const { pathname, hash } = window.location;
+			window.location.assign(localePath(next, stripLocale(pathname)) + hash);
+		},
+		[locale],
+	);
 
 	const value = useMemo(() => ({ locale, setLocale }), [locale, setLocale]);
 
@@ -68,7 +53,8 @@ const LocaleProvider = ({ children }: { children: React.ReactNode }) => {
 		<LocaleSwitcherContext.Provider value={value}>
 			<NextIntlClientProvider
 				locale={locale}
-				messages={messages[locale]}
+				// Arrays (FAQ, features) are read with `t.raw`, which the message type does not model
+				messages={messages as unknown as AbstractIntlMessages}
 				timeZone="UTC"
 			>
 				{children}

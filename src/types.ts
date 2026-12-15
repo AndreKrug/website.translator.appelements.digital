@@ -1,5 +1,3 @@
-import type { Locale } from "@/i18n/locales";
-
 export interface Downloads {
 	macos: string;
 	windows: string;
@@ -32,9 +30,9 @@ export interface SocialLink {
 }
 
 export interface MarkdownLayoutProps {
-	content: Record<Locale, { html: string; raw: string }>;
-	title: Record<Locale, string>;
-	lastUpdated: Record<Locale, string>;
+	content: { html: string; raw: string };
+	title: string;
+	lastUpdated: string;
 }
 
 export interface PricingTier {
@@ -98,6 +96,8 @@ export interface FooterProps {
 
 export interface Screenshot {
 	src: string;
+	width: number;
+	height: number;
 	/** Key under `screenshots.captions` in the messages */
 	caption?: "standard" | "chat" | "local";
 }

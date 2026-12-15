@@ -30,7 +30,8 @@ const AppHero = ({
 	};
 
 	return (
-		<section className="relative flex min-h-svh flex-col px-4 text-center md:px-8 md:text-left">
+		// Below md the tile field is wider than the viewport; clip it here so the page cannot scroll sideways
+		<section className="relative flex min-h-svh flex-col overflow-x-clip px-4 text-center md:overflow-x-visible md:px-8 md:text-left">
 			<TileField />
 
 			<div className="relative z-10 flex w-full max-w-2xl flex-1 flex-col items-center pt-28 pb-[380px] sm:pt-36 md:items-start md:justify-center md:pt-40 md:pb-24 lg:max-w-3xl">
@@ -40,7 +41,9 @@ const AppHero = ({
 				>
 					<img
 						src={logo}
-						alt={`${title} icon`}
+						alt={t("logoAlt")}
+						width={80}
+						height={80}
 						fetchPriority="high"
 						loading="eager"
 						className="h-16 w-16 rounded-2xl border border-gray-200/50 object-cover shadow-xl md:h-20 md:w-20 md:rounded-[1.375rem] dark:border-white/10"
@@ -50,10 +53,8 @@ const AppHero = ({
 					</span>
 				</motion.div>
 
-				<motion.h1
-					{...up(0.1)}
-					className="mb-6 max-w-[400px] text-[2.5rem] font-bold leading-[115%] tracking-tight text-heading md:max-w-[640px] md:text-[3.5rem] lg:max-w-[820px] lg:text-7xl lg:leading-[100%]"
-				>
+				{/* H1 and description render without an entrance animation so they are visible before JS (LCP) */}
+				<h1 className="mb-6 max-w-[400px] text-[2.5rem] font-bold leading-[115%] tracking-tight text-heading md:max-w-[640px] md:text-[3.5rem] lg:max-w-[820px] lg:text-7xl lg:leading-[100%]">
 					{t.rich("headline", {
 						hl: (chunks) => (
 							<span
@@ -69,14 +70,11 @@ const AppHero = ({
 							</span>
 						),
 					})}
-				</motion.h1>
+				</h1>
 
-				<motion.p
-					{...up(0.15)}
-					className="mb-8 max-w-[400px] text-lg leading-[160%] text-gray-600 md:max-w-lg md:text-[1.375rem] lg:mb-12 dark:text-white/55"
-				>
+				<p className="mb-8 max-w-[400px] text-lg leading-[160%] text-gray-600 md:max-w-lg md:text-[1.375rem] lg:mb-12 dark:text-white/55">
 					{description ?? t("description")}
-				</motion.p>
+				</p>
 
 				<motion.div {...up(0.2)}>
 					<StoreButtons downloads={downloads} className="md:justify-start" />
