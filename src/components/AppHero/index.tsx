@@ -32,8 +32,6 @@ const AppHero = ({
 	return (
 		// Below md the tile field is wider than the viewport; clip it here so the page cannot scroll sideways
 		<section className="relative flex min-h-svh flex-col overflow-x-clip px-4 text-center md:overflow-x-visible md:px-8 md:text-left">
-			<TileField />
-
 			<div className="relative z-10 flex w-full max-w-2xl flex-1 flex-col items-center pt-28 pb-[380px] sm:pt-36 md:items-start md:justify-center md:pt-40 md:pb-24 lg:max-w-3xl">
 				<motion.div
 					{...up(0)}
@@ -103,6 +101,9 @@ const AppHero = ({
 			>
 				<FiChevronDown size={26} strokeWidth={2.5} />
 			</motion.button>
+
+			{/* Decorative and absolutely positioned; placed after the text so H1 and description come first in the HTML */}
+			<TileField />
 		</section>
 	);
 };

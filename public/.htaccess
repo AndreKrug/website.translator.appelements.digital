@@ -7,6 +7,9 @@ RewriteRule ^(.*)$ https://translator.appelements.digital/$1 [R=301,L]
 # Privacy policy moved to appelements.digital
 RewriteRule ^privacy-policy/?$ https://appelements.digital/de/datenschutz/ [R=301,L]
 
+# Build by-products of the 404 page would otherwise answer 200; only /404.html (ErrorDocument) is used
+RewriteRule ^(404|_not-found)/?$ - [R=404,L]
+
 # Security headers
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"

@@ -1,22 +1,18 @@
 "use client";
 
 import { type AbstractIntlMessages, NextIntlClientProvider } from "next-intl";
-import { createContext, useCallback, useContext, useMemo } from "react";
-import { type Locale, localePath, stripLocale } from "./locales";
+import { createContext, useContext, useMemo } from "react";
+import type { Locale } from "./locales";
 import type { messages as allMessages } from "./messages";
 
-interface LocaleSwitcherContextValue {
+interface LocaleContextValue {
 	locale: Locale;
-	/** Navigates to the same page in another locale */
-	setLocale: (locale: Locale) => void;
 }
 
-const LocaleSwitcherContext = createContext<LocaleSwitcherContextValue | null>(
-	null,
-);
+const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 export const useLocaleSwitcher = () => {
-	const ctx = useContext(LocaleSwitcherContext);
+	const ctx = useContext(LocaleContext);
 	if (!ctx) {
 		throw new Error("useLocaleSwitcher must be used within LocaleProvider");
 	}
@@ -31,26 +27,17 @@ interface LocaleProviderProps {
 
 /**
  * The locale comes from the route ("/" is German, "/en/" English), so every
- * language has its own crawlable URL. Switching languages is a navigation.
+ * language has its own crawlable URL. LanguageSwitcher links between them.
  */
 const LocaleProvider = ({
 	locale,
 	messages,
 	children,
 }: LocaleProviderProps) => {
-	const setLocale = useCallback(
-		(next: Locale) => {
-			if (next === locale) return;
-			const { pathname, hash } = window.location;
-			window.location.assign(localePath(next, stripLocale(pathname)) + hash);
-		},
-		[locale],
-	);
-
-	const value = useMemo(() => ({ locale, setLocale }), [locale, setLocale]);
+	const value = useMemo(() => ({ locale }), [locale]);
 
 	return (
-		<LocaleSwitcherContext.Provider value={value}>
+		<LocaleContext.Provider value={value}>
 			<NextIntlClientProvider
 				locale={locale}
 				// Arrays (FAQ, features) are read with `t.raw`, which the message type does not model
@@ -59,7 +46,7 @@ const LocaleProvider = ({
 			>
 				{children}
 			</NextIntlClientProvider>
-		</LocaleSwitcherContext.Provider>
+		</LocaleContext.Provider>
 	);
 };
 
